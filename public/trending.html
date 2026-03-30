@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Trending Repositories</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+        
+        .repo {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rank {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔥 Trending Repositories</h1>
+
+    <div id="repoList"></div>
+
+    <script>
+        async function loadTrending() {
+            const response = await fetch("/repos/trending");
+            const repos = await response.json();
+
+            const container = document.getElementById("repoList");
+            container.innerHTML = "";
+
+            repos.forEach((repo, index) => {
+                const div = document.createElement("div");
+                div.className = "repo";
+
+                div.innerHTML = `
+            <div class="rank">#${index + 1} Trending</div>
+            <h2>${repo.name}</h2>
+            <p>${repo.description || "No description"}</p>
+            <p>⭐ Stars: ${repo.stars ? repo.stars.length : 0}</p>
+            <p>👁 Views: ${repo.views || 0}</p>
+            <p>🔥 Score: ${repo.score}</p>
+        `;
+
+                container.appendChild(div);
+            });
+        }
+
+        loadTrending();
+    </script>
+
+</body>
+
+</html>
